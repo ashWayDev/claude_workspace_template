@@ -28,6 +28,43 @@ Claude를 활용한 분석 작업용 작업공간이다.
 | `template/` | 보고서·문서 등 반복적으로 지켜야 하는 양식 |
 | `packages/` | 여러 작업에서 반복되는 작업 방법을 자동화한 스크립트/패키지 |
 
+### 1-1. `.claude/` 구성
+
+```
+.claude/
+├── settings.json   # 작업공간 공통 설정 (플러그인, hook, 권한 등)
+├── skills/         # Skill: skills/<이름>/SKILL.md
+├── agents/         # Subagent: agents/<이름>.md
+└── commands/       # Slash command: commands/<이름>.md
+```
+
+| 종류 | 위치 | 비고 |
+|---|---|---|
+| Skill | `.claude/skills/<이름>/SKILL.md` | 보조 스크립트·참고 파일은 같은 폴더에 둔다 |
+| Subagent | `.claude/agents/<이름>.md` | |
+| Slash command | `.claude/commands/<이름>.md` | `/<이름>`으로 호출 |
+| Plugin | `.claude/settings.json`의 `enabledPlugins`, `extraKnownMarketplaces` | `/plugin install <이름>@<marketplace> --scope project`로 설치하면 자동 기록 |
+| MCP | `.mcp.json` | |
+| 개인 설정 | `.claude/settings.local.json` | git에 올리지 않음 |
+
+### 1-2. 적용된 플러그인
+
+| 플러그인 | 출처 | 용도 | 사용법 |
+|---|---|---|---|
+| `fluent-korean` | [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean) | 의미가 명확한 한국어로 답하게 하는 output-style (현재 기본값 아님) | `/config` → Output style에서 직접 선택 |
+| `plain-korean-reply` | [wilgon456/claude_xuck](https://github.com/wilgon456/claude_xuck) | 한국어 답변을 짧고 평범하게 쓰게 하는 output-style `한국어 평문` + 한국어 글을 다듬는 `korean-polish` skill | `.claude/settings.json`의 `outputStyle`로 기본 적용된다. 글 다듬기를 요청하면 skill이 쓰인다 |
+
+> output-style은 한 번에 하나만 적용된다. 이 작업공간의 기본 output-style은 `plain-korean-reply`의 `한국어 평문`이다.
+
+### 1-3. output-style 설정 유지 규칙 (필수)
+
+- `.claude/settings.json`에는 **항상 `outputStyle` 항목이 있어야 한다.**
+  - 현재 값: `"outputStyle": "plain-korean-reply:한국어 평문"`
+- 플러그인이 스스로 스타일을 적용하더라도, 어떤 스타일을 쓰는지 설정 파일에서 바로 보이도록 이 항목을 지우지 않는다.
+- Claude는 사용자가 지시하지 않는 한 이 항목을 지우거나 값을 바꾸지 않는다.
+- 사용자가 output-style을 바꾸라고 하면, 이 항목의 값을 새 스타일로 고치고 이 절의 "현재 값"도 함께 고친다.
+- `/config`로 스타일을 바꾸면 값이 `.claude/settings.local.json`에 저장된다. 이 경우에도 같은 값을 `.claude/settings.json`에 옮겨 적는다.
+
 ---
 
 ## 2. 진행 중인 작업 — `draft/`
@@ -126,3 +163,4 @@ draft/20261201 고객 이탈 분석/
 5. `template/`에 해당 양식이 있으면 따른다.
 6. 반복 작업은 `packages/`에 있는 패키지를 먼저 찾아보고, 없으면 만들지 검토한다.
 7. 아카이빙은 사용자가 지시할 때 3장의 규칙에 따라 진행한다.
+8. `.claude/settings.json`의 `outputStyle` 항목은 항상 남겨 둔다 (1-3절).

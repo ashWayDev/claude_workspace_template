@@ -1,3 +1,22 @@
 {
-  "enableAllProjectMcpServers": true
+  "enableAllProjectMcpServers": true,
+  "outputStyle": "plain-korean-reply:한국어 평문",
+  "extraKnownMarketplaces": {
+    "fluent-korean": {
+      "source": {
+        "source": "github",
+        "repo": "snflkd/fluent-korean"
+      }
+    },
+    "claude-xuck": {
+      "source": {
+        "source": "github",
+        "repo": "wilgon456/claude_xuck"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "fluent-korean@fluent-korean": true,
+    "plain-korean-reply@claude-xuck": true
+  }
 }
