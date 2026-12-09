@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 분석 작업공간</title>
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --bg:#ffffff; --soft:#f6f8fa; --accent:#0969da; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--fg); background:var(--bg); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif; }
+.layout { display:flex; max-width:1240px; margin:0 auto; }
+nav { position:sticky; top:0; align-self:flex-start; width:270px; max-height:100vh; overflow-y:auto; padding:28px 16px 28px 24px; border-right:1px solid var(--line); font-size:14px; }
+nav .title { font-weight:700; margin-bottom:10px; }
+nav a { display:block; color:var(--muted); text-decoration:none; padding:3px 0; }
+nav a:hover { color:var(--accent); }
+nav a.l3 { padding-left:14px; font-size:13px; }
+main { flex:1; min-width:0; padding:28px 40px 80px; }
+.notice { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:10px 14px; color:var(--muted); font-size:14px; }
+h1 { font-size:30px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h2 { font-size:23px; margin-top:44px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+h3 { font-size:18px; margin-top:30px; }
+a { color:var(--accent); }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.88em; background:var(--soft); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+pre { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.5; }
+pre code { background:none; border:0; padding:0; font-size:14px; }
+.table-wrap { overflow-x:auto; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:15px; }
+th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+blockquote { margin:12px 0; padding:4px 14px; border-left:4px solid var(--line); color:var(--muted); }
+hr { display:none; }
+li { margin:3px 0; }
+li > ul, li > ol, li > pre { margin-top:4px; }
+@media (max-width:860px) { nav { display:none; } main { padding:20px; } }
+@media print { nav, .notice { display:none; } main { padding:0; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav><div class="title">목차</div><a class="l2" href="#s2">0. Claude 세팅</a><a class="l3" href="#s3">0-1. Claude Code 설치</a><a class="l3" href="#s4">0-2. Switchboard 설치 (선택)</a><a class="l3" href="#s5">0-3. 숨김 파일 보이게 하기</a><a class="l3" href="#s6">0-4. 작업공간 폴더에서 터미널 열기</a><a class="l2" href="#s7">1. 디렉토리 구조</a><a class="l3" href="#s8">1-1. .claude/ 구성</a><a class="l3" href="#s9">1-2. 적용된 플러그인</a><a class="l3" href="#s10">1-3. output-style 설정 유지 규칙 (필수)</a><a class="l3" href="#s11">1-4. 설정 파일 안내</a><a class="l2" href="#s12">2. 진행 중인 작업 — draft/</a><a class="l3" href="#s13">2-1. 작업 폴더 이름</a><a class="l3" href="#s14">2-2. 작업 폴더 기본 구조</a><a class="l3" href="#s15">2-3. 보고서 규칙 — 02_report/</a><a class="l3" href="#s16">2-4. 보고서 열어 보기 — 크롬으로 열기</a><a class="l2" href="#s17">3. 아카이빙 — archive/</a><a class="l3" href="#s18">3-1. 아카이브 구조</a><a class="l3" href="#s19">3-2. 옮기는 예시</a><a class="l2" href="#s20">4. 템플릿 — template/</a><a class="l2" href="#s21">5. 패키지 — packages/</a><a class="l2" href="#s22">6. API 키 관리 — .env.example / .env</a><a class="l3" href="#s23">6-1. .env 만들고 키 적기 (사용자)</a><a class="l2" href="#s24">7. 사용자 질문에 답하는 규칙 (Claude용)</a><a class="l2" href="#s25">8. Claude 작업 규칙 요약</a></nav>
+<main>
+<p class="notice">이 파일은 <code>README.md</code>에서 자동으로 만든 읽기용 문서다. 내용을 고칠 때는 <code>README.md</code>를 고친 뒤 다시 만든다.</p>
+<h1 id="s1">Claude 분석 작업공간</h1>
+<p>Claude를 활용한 분석 작업용 작업공간이다. 이 문서는 작업공간의 사용법과 규약을 정의하며, <strong>이 공간에서 작업하는 Claude는 작업 전에 반드시 숙지하고 따라야 한다.</strong></p>
+<blockquote><p>사용자는 같은 폴더의 <code>README.html</code>을 더블클릭하면 이 문서를 크롬에서 목차와 함께 읽을 수 있다. 크롬으로 열리지 않으면 2-4절을 본다.</p></blockquote>
+<hr>
+<h2 id="s2">0. Claude 세팅</h2>
+<p>이 작업공간을 처음 쓰는 사람은 아래 순서대로 Claude Code를 준비한다.</p>
+<h3 id="s3">0-1. Claude Code 설치</h3>
+<p><strong>맥</strong> (터미널에서):</p>
+<pre><code class="lang-bash">curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p><strong>윈도우</strong> (PowerShell에서, 관리자 권한은 필요 없다):</p>
+<pre><code class="lang-powershell">irm https://claude.ai/install.ps1 | iex</code></pre>
+<p>설치가 끝나면 새 터미널을 열고 아래 명령으로 설치를 확인한다.</p>
+<pre><code class="lang-bash">claude --version</code></pre>
+<h3 id="s4">0-2. Switchboard 설치 (선택)</h3>
+<p><a href="https://github.com/doctly/switchboard" target="_blank" rel="noopener">Switchboard</a>는 Claude Code 세션을 한 창에서 찾아보고 이어서 할 수 있게 해 주는 데스크톱 앱이다. 작업공간 루트에서 아래 명령으로 설치한다. 자세한 내용은 <code>settings/switchboard/README.md</code>를 본다.</p>
+<p><strong>맥</strong>:</p>
+<pre><code class="lang-bash">bash settings/switchboard/install-mac.sh</code></pre>
+<p><strong>윈도우</strong> (PowerShell):</p>
+<pre><code class="lang-powershell">powershell -ExecutionPolicy Bypass -File settings\switchboard\install-windows.ps1</code></pre>
+<h3 id="s5">0-3. 숨김 파일 보이게 하기</h3>
+<p>이 작업공간의 설정 파일(<code>.claude/</code>, <code>.env.example</code>, <code>.env</code>, <code>.mcp.json</code>)은 이름이 점(<code>.</code>)으로 시작한다. 맥은 이런 파일을 기본으로 숨긴다. 설정 파일을 보거나 고치려면 먼저 숨김 파일이 보이게 한다.</p>
+<p><strong>맥 (Finder)</strong></p>
+<ul><li>Finder 창에서 <code>Cmd</code> + <code>Shift</code> + <code>.</code>(마침표)를 누른다. 숨김 파일이 흐리게 나타난다. 다시 누르면 숨겨진다.</li><li>단축키 없이 특정 폴더만 열려면 메뉴 막대에서 <strong>이동 → 폴더로 이동…</strong>(<code>Cmd</code> + <code>Shift</code> + <code>G</code>)을 누르고, 작업공간 경로 뒤에 <code>/.claude</code>를 붙여 넣는다.</li><li>항상 보이게 하려면 터미널에서 아래 명령을 실행한다. 되돌릴 때는 <code>true</code>를 <code>false</code>로 바꾼다.
+<pre><code class="lang-bash">defaults write com.apple.finder AppleShowAllFiles -bool true &amp;&amp; killall Finder</code></pre></li></ul>
+<p><strong>윈도우 (파일 탐색기)</strong></p>
+<p>윈도우는 점으로 시작하는 파일도 대개 그냥 보인다. 대신 <strong>확장명이 숨겨져 있으면 <code>.env.example</code>이 <code>.env</code>처럼 보여서</strong> 실제 <code>.env</code>와 헷갈린다. 아래 두 가지를 켠다.</p>
+<ul><li>윈도우 11: 탐색기 위쪽 <strong>보기 → 표시</strong>에서 <strong>파일 확장명</strong>과 <strong>숨긴 항목</strong>을 체크한다.</li><li>윈도우 10: 탐색기 위쪽 <strong>보기</strong> 탭에서 <strong>파일 확장명</strong>과 <strong>숨긴 항목</strong>을 체크한다.</li></ul>
+<p><strong>함께 보이는 파일 중 신경 쓰지 않아도 되는 것</strong></p>
+<ul><li><code>.gitignore</code>, <code>.gitkeep</code>: 공유·버전 관리용 파일이다. 건드리지 않는다.</li><li><code>.DS_Store</code>: 맥이 자동으로 만드는 파일이다. 무시한다.</li></ul>
+<h3 id="s6">0-4. 작업공간 폴더에서 터미널 열기</h3>
+<p>설치 명령이나 <code>.env</code> 만들기는 터미널을 <strong>작업공간 폴더(이 README가 있는 폴더)에서</strong> 열고 실행한다.</p>
+<ul><li><strong>맥</strong>: 터미널 앱을 열고 <code>cd </code>(뒤에 한 칸 띄움)를 입력한 다음, Finder에서 작업공간 폴더를 터미널 창으로 끌어다 놓고 <code>Enter</code>를 누른다.</li><li><strong>윈도우 11</strong>: 탐색기에서 작업공간 폴더를 열고 빈 곳을 오른쪽 클릭 → <strong>터미널에서 열기</strong>.</li><li><strong>윈도우 10</strong>: 탐색기 주소창에 <code>powershell</code>을 입력하고 <code>Enter</code>를 누른다.</li></ul>
+<p>Claude Code도 이 터미널에서 <code>claude</code>를 입력해 시작한다. 그래야 이 작업공간의 설정이 적용된다.</p>
+<hr>
+<h2 id="s7">1. 디렉토리 구조</h2>
+<pre><code>.
+├── .claude/          # 이 작업공간 전용 Claude 설정
+├── .mcp.json         # 이 작업공간 전용 MCP 서버 설정
+├── .env.example      # API 키 목록 (값 없음, git에 올림)
+├── .env              # API 키 실제 값 (git에 올리지 않음, Claude는 읽지 않음)
+├── CLAUDE.md         # Claude 진입점 (README.md를 불러옴)
+├── README.md         # 작업공간 사용법 및 규약 (이 문서)
+├── README.html       # 이 문서의 읽기용 HTML (README.md에서 자동 생성)
+├── archive/          # 종료된 작업 보관
+├── draft/            # 진행 중인 작업
+├── template/         # 반복적으로 지켜야 하는 문서 양식
+├── packages/         # 작업 간 재사용하는 자동화 스크립트/패키지
+└── settings/         # 작업 환경 세팅용 설치 스크립트 (0장)</code></pre>
+<div class="table-wrap"><table><thead><tr><th>경로</th><th>용도</th></tr></thead><tbody><tr><td><code>.claude/</code></td><td>이 작업공간에서만 적용되는 Claude 설정 (<code>settings.json</code>, 커스텀 skill·명령어 등)</td></tr><tr><td><code>.mcp.json</code></td><td>이 작업공간에서만 사용하는 MCP 서버 정의</td></tr><tr><td><code>.env.example</code></td><td>작업에 쓰는 API 키 목록. 이름·용도·발급처·사용처만 적는다 (6장)</td></tr><tr><td><code>.env</code></td><td>API 키 실제 값. 사용자만 적고, git에 올리지 않는다 (6장)</td></tr><tr><td><code>archive/</code></td><td>현재 작업 중이 아닌, 아카이빙된 작업</td></tr><tr><td><code>draft/</code></td><td>현재 진행 중인 작업</td></tr><tr><td><code>template/</code></td><td>보고서·문서 등 반복적으로 지켜야 하는 양식</td></tr><tr><td><code>packages/</code></td><td>여러 작업에서 반복되는 작업 방법을 자동화한 스크립트/패키지</td></tr><tr><td><code>settings/</code></td><td>작업공간을 쓰기 전에 설치할 도구의 설치 스크립트. 도구마다 폴더를 따로 두고 <code>README.md</code>를 함께 둔다</td></tr></tbody></table></div>
+<h3 id="s8">1-1. <code>.claude/</code> 구성</h3>
+<pre><code>.claude/
+├── settings.json   # 작업공간 공통 설정 (플러그인, hook, 권한 등)
+├── skills/         # Skill: skills/&lt;이름&gt;/SKILL.md
+├── agents/         # Subagent: agents/&lt;이름&gt;.md
+└── commands/       # Slash command: commands/&lt;이름&gt;.md</code></pre>
+<div class="table-wrap"><table><thead><tr><th>종류</th><th>위치</th><th>비고</th></tr></thead><tbody><tr><td>Skill</td><td><code>.claude/skills/&lt;이름&gt;/SKILL.md</code></td><td>보조 스크립트·참고 파일은 같은 폴더에 둔다</td></tr><tr><td>Subagent</td><td><code>.claude/agents/&lt;이름&gt;.md</code></td><td></td></tr><tr><td>Slash command</td><td><code>.claude/commands/&lt;이름&gt;.md</code></td><td><code>/&lt;이름&gt;</code>으로 호출</td></tr><tr><td>Plugin</td><td><code>.claude/settings.json</code>의 <code>enabledPlugins</code>, <code>extraKnownMarketplaces</code></td><td><code>/plugin install &lt;이름&gt;@&lt;marketplace&gt; --scope project</code>로 설치하면 자동 기록</td></tr><tr><td>MCP</td><td><code>.mcp.json</code></td><td></td></tr><tr><td>개인 설정</td><td><code>.claude/settings.local.json</code></td><td>git에 올리지 않음</td></tr></tbody></table></div>
+<h3 id="s9">1-2. 적용된 플러그인</h3>
+<div class="table-wrap"><table><thead><tr><th>플러그인</th><th>출처</th><th>용도</th><th>사용법</th></tr></thead><tbody><tr><td><code>fluent-korean</code></td><td><a href="https://github.com/snflkd/fluent-korean" target="_blank" rel="noopener">snflkd/fluent-korean</a></td><td>의미가 명확한 한국어로 답하게 하는 output-style (현재 기본값 아님)</td><td><code>/config</code> → Output style에서 직접 선택</td></tr><tr><td><code>plain-korean-reply</code></td><td><a href="https://github.com/wilgon456/claude_xuck" target="_blank" rel="noopener">wilgon456/claude_xuck</a></td><td>한국어 답변을 짧고 평범하게 쓰게 하는 output-style <code>한국어 평문</code> + 한국어 글을 다듬는 <code>korean-polish</code> skill</td><td><code>.claude/settings.json</code>의 <code>outputStyle</code>로 기본 적용된다. 글 다듬기를 요청하면 skill이 쓰인다</td></tr></tbody></table></div>
+<blockquote><p>output-style은 한 번에 하나만 적용된다. 이 작업공간의 기본 output-style은 <code>plain-korean-reply</code>의 <code>한국어 평문</code>이다.</p></blockquote>
+<h3 id="s10">1-3. output-style 설정 유지 규칙 (필수)</h3>
+<ul><li><code>.claude/settings.json</code>에는 <strong>항상 <code>outputStyle</code> 항목이 있어야 한다.</strong>
+<ul><li>현재 값: <code>&quot;outputStyle&quot;: &quot;plain-korean-reply:한국어 평문&quot;</code></li></ul></li><li>플러그인이 스스로 스타일을 적용하더라도, 어떤 스타일을 쓰는지 설정 파일에서 바로 보이도록 이 항목을 지우지 않는다.</li><li>Claude는 사용자가 지시하지 않는 한 이 항목을 지우거나 값을 바꾸지 않는다.</li><li>사용자가 output-style을 바꾸라고 하면, 이 항목의 값을 새 스타일로 고치고 이 절의 "현재 값"도 함께 고친다.</li><li><code>/config</code>로 스타일을 바꾸면 값이 <code>.claude/settings.local.json</code>에 저장된다. 이 경우에도 같은 값을 <code>.claude/settings.json</code>에 옮겨 적는다.</li></ul>
+<h3 id="s11">1-4. 설정 파일 안내</h3>
+<p>작업공간에 있는 설정 파일과, 사용자가 손대야 하는지를 정리한다. 숨김 파일을 보는 법은 0-3절을 본다. 설정을 바꾸고 싶으면 파일을 직접 고치기보다 Claude에게 "○○ 설정 바꿔 줘"라고 요청하는 편이 안전하다.</p>
+<div class="table-wrap"><table><thead><tr><th>파일</th><th>하는 일</th><th>사용자가 할 일</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>Claude가 세션을 시작할 때 가장 먼저 읽는 파일. 이 README를 불러오는 한 줄만 있다</td><td>없음</td></tr><tr><td><code>README.md</code></td><td>작업공간 사용법과 규약 전체 (이 문서). Claude도 이 문서를 따른다</td><td>규칙을 바꾸고 싶을 때 Claude에게 요청</td></tr><tr><td><code>README.html</code></td><td><code>README.md</code>를 크롬에서 읽기 좋게 바꾼 파일. <code>packages/readme-html</code>로 자동 생성한다</td><td>더블클릭해서 읽는다. 직접 고치지 않는다</td></tr><tr><td><code>.claude/settings.json</code></td><td>이 작업공간의 Claude 설정. 아래 표 참고</td><td>없음. 바꿀 때는 Claude에게 요청</td></tr><tr><td><code>.claude/settings.local.json</code></td><td>내 컴퓨터에서만 쓰는 개인 설정. <code>/config</code>로 바꾼 값이 여기 저장된다. 처음엔 없을 수 있다</td><td>없음</td></tr><tr><td><code>.claude/skills/</code></td><td>이 작업공간 전용 skill. 지금은 <code>env-keys</code>(API 키 사용 절차)가 있다</td><td>없음</td></tr><tr><td><code>.claude/agents/</code>, <code>.claude/commands/</code></td><td>전용 subagent, 슬래시 명령을 두는 곳. 지금은 비어 있다</td><td>없음</td></tr><tr><td><code>.mcp.json</code></td><td>Claude에 붙일 외부 도구(MCP 서버) 목록. 지금은 비어 있다</td><td>없음. 추가할 때는 Claude에게 요청</td></tr><tr><td><code>.env.example</code></td><td>작업에 쓰는 API 키 <strong>목록</strong>. 이름·용도·발급처·사용처만 있고 값은 없다</td><td>새 키가 필요하면 Claude에게 추가 요청</td></tr><tr><td><code>.env</code></td><td>API 키의 <strong>실제 값</strong>. Claude는 읽지 못한다</td><td>직접 만들고 값을 적는다 (6-1절)</td></tr><tr><td><code>settings/</code></td><td>처음 세팅할 때 쓰는 설치 스크립트 (0장)</td><td>0장대로 한 번 실행</td></tr><tr><td><code>packages/</code></td><td>반복 작업용 스크립트. 폴더마다 <code>README.md</code>가 있다</td><td>없음. Claude가 쓴다</td></tr></tbody></table></div>
+<p><strong><code>.claude/settings.json</code> 항목</strong></p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>뜻</th></tr></thead><tbody><tr><td><code>outputStyle</code></td><td>Claude의 답변 말투. 지우지 않는다 (1-3절)</td></tr><tr><td><code>enabledPlugins</code></td><td>이 작업공간에서 켜 둔 플러그인 (1-2절)</td></tr><tr><td><code>extraKnownMarketplaces</code></td><td>위 플러그인을 내려받는 출처</td></tr><tr><td><code>permissions.deny</code></td><td>Claude가 하지 못하게 막아 둔 일. 지금은 <code>.env</code> 읽기·수정·쓰기를 막아 두었다 (6장)</td></tr><tr><td><code>enableAllProjectMcpServers</code></td><td><code>.mcp.json</code>에 적힌 외부 도구를 묻지 않고 켠다</td></tr></tbody></table></div>
+<hr>
+<h2 id="s12">2. 진행 중인 작업 — <code>draft/</code></h2>
+<h3 id="s13">2-1. 작업 폴더 이름</h3>
+<pre><code>draft/yyyymmdd 작업명/</code></pre>
+<ul><li><code>yyyymmdd</code>: 작업 시작일</li><li>예: <code>draft/20261201 고객 이탈 분석/</code></li></ul>
+<h3 id="s14">2-2. 작업 폴더 기본 구조</h3>
+<p>새 작업을 시작하면 아래 하위 디렉토리를 기본으로 만든다.</p>
+<pre><code>draft/yyyymmdd 작업명/
+├── 00_context/    # 작업 전 미리 참고할 자료
+├── 01_datas/      # 중간 리서치 자료, 중간 산출물, 새로 확보한 자료
+├── 02_report/     # 지시별 작업 보고서 (HTML)
+└── 99_final/      # 최종 산출물</code></pre>
+<div class="table-wrap"><table><thead><tr><th>폴더</th><th>용도</th></tr></thead><tbody><tr><td><code>00_context/</code></td><td>작업을 시작하기 전에 미리 참고하면 좋은 파일 (배경 자료, 요구사항, 기존 문서 등)</td></tr><tr><td><code>01_datas/</code></td><td>작업하면서 모은 리서치 자료, 중간 산출물, 새로 확보한 자료</td></tr><tr><td><code>02_report/</code></td><td>사용자 지시마다 Claude가 작성하는 작업 보고서</td></tr><tr><td><code>99_final/</code></td><td>Claude와 함께 만든 최종 산출물</td></tr></tbody></table></div>
+<h3 id="s15">2-3. 보고서 규칙 — <code>02_report/</code></h3>
+<ul><li>사용자가 지시한 작업마다 <strong>반드시 HTML 보고서를 작성</strong>한다.</li><li><strong>보고서는 항상 <code>.html</code> 파일 하나로 만든다. 예외는 없다.</strong>
+<ul><li><code>.md</code>, <code>.txt</code>, <code>.docx</code>, <code>.pdf</code>로 쓰거나 채팅 답변만으로 끝내지 않는다. 사용자가 다른 형식을 따로 요청해도 HTML 보고서는 함께 만든다.</li><li>더블클릭만으로 크롬에서 바로 열리게 만든다.
+<ul><li>첫 줄은 <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>에 <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code>을 넣는다. 이게 없으면 윈도우에서 한글이 깨질 수 있다.</li><li>CSS는 파일 안에 넣는다. 그림은 파일 안에 넣거나(SVG, base64) <code>01_datas/</code> 등의 파일을 상대 경로로 연결한다.</li><li>인터넷 연결이나 로그인 없이도 내용이 보여야 한다.</li></ul></li></ul></li><li>보고서를 쓰고 나면 사용자에게 파일 위치를 알리고, 바로 열어 줄지 묻는다. 여는 방법은 2-4절을 따른다.</li><li>파일 이름 앞에 작성 순서를 나타내는 <strong>3자리 숫자 prefix</strong>를 붙인다.
+<ul><li>반드시 <code>001_</code>부터 시작하고, 작업 폴더 안에서 1씩 늘린다.</li><li>새 보고서를 쓰기 전에 <code>02_report/</code>의 가장 큰 번호를 확인하고 그다음 번호를 쓴다.</li></ul></li><li>형식: <code>NNN_보고서명.html</code>
+<ul><li>예: <code>001_데이터 현황 파악.html</code>, <code>002_이탈 요인 분석.html</code></li></ul></li><li><code>template/</code>에 보고서 양식이 있으면 그 양식을 따른다.</li></ul>
+<h3 id="s16">2-4. 보고서 열어 보기 — 크롬으로 열기</h3>
+<p>보고서(<code>.html</code>)는 파일을 더블클릭하면 기본 브라우저로 열린다. 크롬이 아닌 다른 앱(사파리, 엣지, 메모장 등)으로 열려 불편하면, 처음 한 번 아래처럼 <strong>HTML 파일은 항상 크롬으로 열리게</strong> 지정한다.</p>
+<p><strong>맥</strong></p>
+<ol><li>Finder에서 보고서 파일을 오른쪽 클릭 → <strong>정보 가져오기</strong>(<code>Cmd</code> + <code>I</code>).</li><li><strong>다음으로 열기</strong>에서 <strong>Google Chrome</strong>을 고른다.</li><li>바로 아래 <strong>모두 변경…</strong>을 누르고 <strong>계속</strong>을 누른다. 이제 모든 <code>.html</code> 파일이 크롬으로 열린다.</li></ol>
+<p><strong>윈도우 11</strong></p>
+<ol><li>탐색기에서 보고서 파일을 오른쪽 클릭 → <strong>연결 프로그램</strong> → <strong>다른 앱 선택</strong>.</li><li><strong>Google Chrome</strong>을 고르고 <strong>항상</strong>을 누른다.</li></ol>
+<p><strong>윈도우 10</strong></p>
+<ol><li>보고서 파일을 오른쪽 클릭 → <strong>연결 프로그램</strong> → <strong>다른 앱 선택</strong>.</li><li><strong>Google Chrome</strong>을 고르고 <strong>항상 이 앱을 사용하여 .html 파일 열기</strong>를 체크한 뒤 <strong>확인</strong>을 누른다.</li></ol>
+<p>목록에 크롬이 없으면 크롬이 설치되지 않은 것이다. <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">크롬 다운로드</a>에서 설치한 뒤 다시 한다.</p>
+<p><strong>Claude에게 열어 달라고 하기</strong></p>
+<p>"보고서 열어 줘"라고 하면 Claude가 아래 명령으로 크롬에서 연다.</p>
+<ul><li>맥: <code>open -a &quot;Google Chrome&quot; &quot;&lt;보고서 경로&gt;&quot;</code></li><li>윈도우: <code>start chrome &quot;&lt;보고서 경로&gt;&quot;</code> (PowerShell은 <code>Start-Process chrome &quot;&lt;보고서 경로&gt;&quot;</code>)</li></ul>
+<p>크롬이 없거나 명령이 실패하면, Claude는 기본 브라우저로 열고(맥 <code>open</code>, 윈도우 <code>start &quot;&quot;</code>) 위의 연결 프로그램 지정 방법을 안내한다.</p>
+<hr>
+<h2 id="s17">3. 아카이빙 — <code>archive/</code></h2>
+<p>작업이 끝나면 <code>draft/</code>에서 <code>archive/</code>로 옮긴다.</p>
+<h3 id="s18">3-1. 아카이브 구조</h3>
+<pre><code>archive/
+└── yyyy/
+    └── nQ/
+        └── mmdd 작업명/</code></pre>
+<ul><li><code>yyyy</code>: 작업 시작 연도</li><li><code>nQ</code>: 작업 시작일이 속한 분기 (<code>1Q</code>~<code>4Q</code>)
+<ul><li>1Q: 01–03월 / 2Q: 04–06월 / 3Q: 07–09월 / 4Q: 10–12월</li></ul></li><li><code>mmdd 작업명</code>: 작업 폴더 이름에서 <code>yyyy</code>만 뗀 이름</li></ul>
+<h3 id="s19">3-2. 옮기는 예시</h3>
+<pre><code>draft/20261201 고객 이탈 분석/
+  → archive/2026/4Q/1201 고객 이탈 분석/</code></pre>
+<ul><li>작업 폴더 내부 구조(<code>00_context/</code>, <code>01_datas/</code> 등)는 그대로 유지한다.</li><li>아카이빙은 사용자가 지시했을 때만 진행한다.</li></ul>
+<hr>
+<h2 id="s20">4. 템플릿 — <code>template/</code></h2>
+<ul><li>반복적으로 지켜야 하는 문서 양식(보고서 HTML 양식 등)을 보관한다.</li><li>산출물을 만들 때 해당하는 양식이 있으면 반드시 그 양식을 따른다.</li></ul>
+<hr>
+<h2 id="s21">5. 패키지 — <code>packages/</code></h2>
+<ul><li>여러 작업에서 반복되는 작업 방법 가운데 자동화 스크립트로 만드는 편이 나은 것을 보관한다.</li><li>같은 종류의 작업이 반복된다고 판단되면 Claude가 직접 패키지를 만들어 여기에 저장하고, 이후 작업에서 재사용한다.</li><li>패키지마다 폴더를 따로 두고, 사용법을 적은 <code>README.md</code>를 함께 둔다.</li></ul>
+<hr>
+<h2 id="s22">6. API 키 관리 — <code>.env.example</code> / <code>.env</code></h2>
+<div class="table-wrap"><table><thead><tr><th>파일</th><th>내용</th><th>관리</th></tr></thead><tbody><tr><td><code>.env.example</code></td><td>키 이름, 용도, 발급처, 사용처. 값은 비운다</td><td>git에 올린다. Claude가 읽는다</td></tr><tr><td><code>.env</code></td><td>키 실제 값 (<code>KEY=값</code>)</td><td>git에 올리지 않는다. 사용자만 적는다</td></tr></tbody></table></div>
+<ul><li>새 키는 <code>.env.example</code>에 항목을 먼저 추가하고, <code>.env</code>에 같은 이름으로 값을 적는다.</li><li><strong>Claude는 <code>.env</code>를 절대 직접 읽거나 고치지 않는다.</strong> <code>.claude/settings.json</code>의 <code>permissions.deny</code>로도 막아 두었다.</li><li>키가 필요한 작업에서 Claude는 <code>env-keys</code> skill(<code>.claude/skills/env-keys/</code>)을 따른다.
+<ol><li><code>.env.example</code>에서 필요한 키 이름을 확인한다.</li><li><code>packages/env-keys/load-env.sh</code>(윈도우는 <code>load-env.ps1</code>)로 그 키만 환경변수로 세팅하고, 같은 명령 안에서 바로 쓴다.
+<pre><code class="lang-bash">. packages/env-keys/load-env.sh API_K_DART &amp;&amp; &lt;키를 쓰는 명령&gt;</code></pre></li><li>키가 목록에 없거나 값이 비어 있으면 작업을 멈추고 사용자에게 보고한다.</li></ol></li><li>키 값은 출력, 파일, 보고서, 대화 어디에도 남기지 않는다. 사용자도 채팅에 키를 붙여 넣지 않고 <code>.env</code>에 적는다.</li><li>자세한 사용법은 <code>packages/env-keys/README.md</code>를 본다.</li></ul>
+<h3 id="s23">6-1. <code>.env</code> 만들고 키 적기 (사용자)</h3>
+<p><code>.env</code>는 Claude가 만들거나 고치지 않으므로 사용자가 직접 만든다. 한 번만 하면 된다.</p>
+<ol><li>작업공간 폴더에서 터미널을 연다 (0-4절).</li><li><code>.env.example</code>을 복사해 <code>.env</code>를 만들고 메모장으로 연다.
+<ul><li><strong>맥</strong>:
+<pre><code class="lang-bash">cp -n .env.example .env &amp;&amp; open -e .env</code></pre></li><li><strong>윈도우</strong> (PowerShell):
+<pre><code class="lang-powershell">if (-not (Test-Path .env)) { Copy-Item .env.example .env }; notepad .env</code></pre></li><li>이미 <code>.env</code>가 있으면 덮어쓰지 않고 그대로 연다.</li></ul></li><li>필요한 키의 <code>=</code> 뒤에 값을 붙여 넣고 저장한다. 예: <code>API_K_DART=발급받은값</code></li><li>Claude에게 "키 넣었어"라고 말한다.</li></ol>
+<p>주의할 점:</p>
+<ul><li>Finder나 탐색기에서 파일 이름을 <code>.env</code>로 직접 바꾸면 거부되거나 <code>.env.txt</code>로 저장되는 경우가 있다. 위 명령을 쓰는 편이 확실하다.</li><li>키 값은 채팅에 붙여 넣지 않는다.</li><li><code>.env</code> 파일은 다른 사람에게 보내거나 공유 폴더에 올리지 않는다.</li></ul>
+<hr>
+<h2 id="s24">7. 사용자 질문에 답하는 규칙 (Claude용)</h2>
+<p>이 작업공간의 사용자는 개발자가 아니다. git, VS Code 같은 개발 도구를 쓰지 않는다고 가정한다. 사용자가 작업공간 사용법, 폴더, 설정, 설치, API 키에 대해 물으면 Claude는 아래 순서로 답한다.</p>
+<ol><li>이 README에서 해당하는 절을 찾아 그 내용을 근거로 답한다.</li><li>더 자세한 내용이 필요하면 아래 "문서 지도"의 파일을 읽는다.</li><li>답할 때 지킬 것:
+<ul><li>파일 위치는 Finder·탐색기에서 찾아가는 경로로 설명한다. 숨김 파일이면 0-3절 방법을 함께 안내한다.</li><li>사용자가 직접 실행해야 하는 명령은 맥·윈도우를 나눠 복사해 붙여 넣을 수 있는 형태로 준다. 실행 위치(0-4절)도 알려 준다.</li><li>git, 개발 도구, 개발 용어를 전제로 설명하지 않는다. 꼭 필요한 용어는 한 줄로 풀어 쓴다.</li><li>설정 변경은 사용자가 직접 고치게 하기보다 Claude가 대신 고치겠다고 제안한다. 단 <code>.env</code>는 예외로 사용자가 직접 적는다 (6-1절).</li></ul></li><li>README에 없는 내용이거나 README와 실제 파일이 다르면, 실제 파일을 확인해 답하고 README를 고칠지 사용자에게 묻는다.</li></ol>
+<p><strong>문서 지도</strong></p>
+<div class="table-wrap"><table><thead><tr><th>질문 주제</th><th>볼 곳</th></tr></thead><tbody><tr><td>처음 설치, Claude Code 실행</td><td>0장</td></tr><tr><td>숨김 파일, 터미널 여는 법</td><td>0-3절, 0-4절</td></tr><tr><td>Switchboard</td><td><code>settings/switchboard/README.md</code></td></tr><tr><td>폴더 구조, 설정 파일의 뜻</td><td>1장, 1-4절</td></tr><tr><td>답변 말투(output-style), 플러그인</td><td>1-2절, 1-3절, <code>.claude/settings.json</code></td></tr><tr><td>새 작업 시작, 보고서</td><td>2장</td></tr><tr><td>보고서가 안 열림, 크롬으로 열기, 한글 깨짐</td><td>2-3절, 2-4절</td></tr><tr><td>작업 끝난 뒤 정리</td><td>3장</td></tr><tr><td>문서 양식</td><td>4장, <code>template/</code></td></tr><tr><td>재사용 스크립트</td><td>5장, <code>packages/&lt;이름&gt;/README.md</code></td></tr><tr><td>이 문서를 HTML로 보기, <code>README.html</code></td><td><code>packages/readme-html/README.md</code></td></tr><tr><td>API 키</td><td>6장, <code>.env.example</code>, <code>packages/env-keys/README.md</code>, <code>.claude/skills/env-keys/SKILL.md</code></td></tr></tbody></table></div>
+<p><strong>설정이나 구조를 바꿀 때</strong>: 폴더, 설정 파일, 패키지, skill을 추가하거나 바꾸면 같은 작업 안에서 이 README의 해당 절(1장 표, 1-4절, 문서 지도)도 함께 고친다.</p>
+<p><strong>README.md를 고쳤을 때</strong>: 같은 작업 안에서 <code>README.html</code>을 다시 만든다. 방법은 <code>packages/readme-html/README.md</code>를 본다. <code>README.html</code>은 직접 고치지 않는다.</p>
+<hr>
+<h2 id="s25">8. Claude 작업 규칙 요약</h2>
+<ol><li>작업 전에 이 README와 해당 작업 폴더의 <code>00_context/</code>를 먼저 확인한다.</li><li>작업은 <code>draft/yyyymmdd 작업명/</code> 안에서만 진행한다.</li><li>지시마다 <code>02_report/</code>에 <code>NNN_</code>(001부터 시작) prefix를 붙인 보고서를 <strong>반드시 <code>.html</code> 파일 하나로</strong> 작성한다. 다른 형식으로 대신하지 않는다. 다 쓰면 위치를 알리고 크롬으로 열어 줄지 묻는다 (2-3절, 2-4절).</li><li>중간 자료는 <code>01_datas/</code>, 최종 산출물은 <code>99_final/</code>에 둔다.</li><li><code>template/</code>에 해당 양식이 있으면 따른다.</li><li>반복 작업은 <code>packages/</code>에 있는 패키지를 먼저 찾아보고, 없으면 만들지 검토한다.</li><li>아카이빙은 사용자가 지시할 때 3장의 규칙에 따라 진행한다.</li><li><code>.claude/settings.json</code>의 <code>outputStyle</code> 항목은 항상 남겨 둔다 (1-3절).</li><li>API 키가 필요하면 <code>env-keys</code> skill을 따른다. <code>.env</code>는 읽지 않고, <code>.env.example</code>과 <code>packages/env-keys</code>만 쓴다 (6장).</li><li>사용법 질문에는 7장의 순서와 문서 지도대로, 개발자가 아닌 사용자 눈높이로 답한다. 구조나 설정을 바꾸면 README도 함께 고치고, README.md를 고치면 <code>README.html</code>을 다시 만든다.</li></ol>
+</main>
+</div>
+</body>
+</html>
