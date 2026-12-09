@@ -54,6 +54,8 @@ powershell -ExecutionPolicy Bypass -File settings\switchboard\install-windows.ps
 .
 ├── .claude/          # 이 작업공간 전용 Claude 설정
 ├── .mcp.json         # 이 작업공간 전용 MCP 서버 설정
+├── .env.example      # API 키 목록 (값 없음, git에 올림)
+├── .env              # API 키 실제 값 (git에 올리지 않음, Claude는 읽지 않음)
 ├── CLAUDE.md         # Claude 진입점 (README.md를 불러옴)
 ├── README.md         # 작업공간 사용법 및 규약 (이 문서)
 ├── archive/          # 종료된 작업 보관
@@ -67,6 +69,8 @@ powershell -ExecutionPolicy Bypass -File settings\switchboard\install-windows.ps
 |---|---|
 | `.claude/` | 이 작업공간에서만 적용되는 Claude 설정 (`settings.json`, 커스텀 skill·명령어 등) |
 | `.mcp.json` | 이 작업공간에서만 사용하는 MCP 서버 정의 |
+| `.env.example` | 작업에 쓰는 API 키 목록. 이름·용도·발급처·사용처만 적는다 (6장) |
+| `.env` | API 키 실제 값. 사용자만 적고, git에 올리지 않는다 (6장) |
 | `archive/` | 현재 작업 중이 아닌, 아카이빙된 작업 |
 | `draft/` | 현재 진행 중인 작업 |
 | `template/` | 보고서·문서 등 반복적으로 지켜야 하는 양식 |
@@ -199,7 +203,28 @@ draft/20261201 고객 이탈 분석/
 
 ---
 
-## 6. Claude 작업 규칙 요약
+## 6. API 키 관리 — `.env.example` / `.env`
+
+| 파일 | 내용 | 관리 |
+|---|---|---|
+| `.env.example` | 키 이름, 용도, 발급처, 사용처. 값은 비운다 | git에 올린다. Claude가 읽는다 |
+| `.env` | 키 실제 값 (`KEY=값`) | git에 올리지 않는다. 사용자만 적는다 |
+
+- 새 키는 `.env.example`에 항목을 먼저 추가하고, `.env`에 같은 이름으로 값을 적는다.
+- **Claude는 `.env`를 절대 직접 읽거나 고치지 않는다.** `.claude/settings.json`의 `permissions.deny`로도 막아 두었다.
+- 키가 필요한 작업에서 Claude는 `env-keys` skill(`.claude/skills/env-keys/`)을 따른다.
+  1. `.env.example`에서 필요한 키 이름을 확인한다.
+  2. `packages/env-keys/load-env.sh`(윈도우는 `load-env.ps1`)로 그 키만 환경변수로 세팅하고, 같은 명령 안에서 바로 쓴다.
+     ```bash
+     . packages/env-keys/load-env.sh API_K_DART && <키를 쓰는 명령>
+     ```
+  3. 키가 목록에 없거나 값이 비어 있으면 작업을 멈추고 사용자에게 보고한다.
+- 키 값은 출력, 파일, 보고서, 대화 어디에도 남기지 않는다. 사용자도 채팅에 키를 붙여 넣지 않고 `.env`에 적는다.
+- 자세한 사용법은 `packages/env-keys/README.md`를 본다.
+
+---
+
+## 7. Claude 작업 규칙 요약
 
 1. 작업 전에 이 README와 해당 작업 폴더의 `00_context/`를 먼저 확인한다.
 2. 작업은 `draft/yyyymmdd 작업명/` 안에서만 진행한다.
@@ -209,3 +234,4 @@ draft/20261201 고객 이탈 분석/
 6. 반복 작업은 `packages/`에 있는 패키지를 먼저 찾아보고, 없으면 만들지 검토한다.
 7. 아카이빙은 사용자가 지시할 때 3장의 규칙에 따라 진행한다.
 8. `.claude/settings.json`의 `outputStyle` 항목은 항상 남겨 둔다 (1-3절).
+9. API 키가 필요하면 `env-keys` skill을 따른다. `.env`는 읽지 않고, `.env.example`과 `packages/env-keys`만 쓴다 (6장).

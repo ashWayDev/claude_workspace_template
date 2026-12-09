@@ -1,2 +1,7 @@
 .DS_Store
 .claude/settings.local.json
+
+# API 키 실제 값 (.env.example만 올린다)
+.env
+.env.*
+!.env.example

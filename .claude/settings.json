@@ -1,6 +1,13 @@
 {
   "enableAllProjectMcpServers": true,
   "outputStyle": "plain-korean-reply:한국어 평문",
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Write(**/.env)"
+    ]
+  },
   "extraKnownMarketplaces": {
     "fluent-korean": {
       "source": {
