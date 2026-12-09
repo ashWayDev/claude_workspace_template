@@ -5,6 +5,49 @@ Claude를 활용한 분석 작업용 작업공간이다.
 
 ---
 
+## 0. Claude 세팅
+
+이 작업공간을 처음 쓰는 사람은 아래 순서대로 Claude Code를 준비한다.
+
+### 0-1. Claude Code 설치
+
+**맥** (터미널에서):
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**윈도우** (PowerShell에서, 관리자 권한은 필요 없다):
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+설치가 끝나면 새 터미널을 열고 아래 명령으로 설치를 확인한다.
+
+```bash
+claude --version
+```
+
+### 0-2. Switchboard 설치 (선택)
+
+[Switchboard](https://github.com/doctly/switchboard)는 Claude Code 세션을 한 창에서 찾아보고 이어서 할 수 있게 해 주는 데스크톱 앱이다.
+작업공간 루트에서 아래 명령으로 설치한다. 자세한 내용은 `settings/switchboard/README.md`를 본다.
+
+**맥**:
+
+```bash
+bash settings/switchboard/install-mac.sh
+```
+
+**윈도우** (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File settings\switchboard\install-windows.ps1
+```
+
+---
+
 ## 1. 디렉토리 구조
 
 ```
@@ -16,7 +59,8 @@ Claude를 활용한 분석 작업용 작업공간이다.
 ├── archive/          # 종료된 작업 보관
 ├── draft/            # 진행 중인 작업
 ├── template/         # 반복적으로 지켜야 하는 문서 양식
-└── packages/         # 작업 간 재사용하는 자동화 스크립트/패키지
+├── packages/         # 작업 간 재사용하는 자동화 스크립트/패키지
+└── settings/         # 작업 환경 세팅용 설치 스크립트 (0장)
 ```
 
 | 경로 | 용도 |
@@ -27,6 +71,7 @@ Claude를 활용한 분석 작업용 작업공간이다.
 | `draft/` | 현재 진행 중인 작업 |
 | `template/` | 보고서·문서 등 반복적으로 지켜야 하는 양식 |
 | `packages/` | 여러 작업에서 반복되는 작업 방법을 자동화한 스크립트/패키지 |
+| `settings/` | 작업공간을 쓰기 전에 설치할 도구의 설치 스크립트. 도구마다 폴더를 따로 두고 `README.md`를 함께 둔다 |
 
 ### 1-1. `.claude/` 구성
 
