@@ -1,52 +1,55 @@
 # Claude 분석 작업공간
 
-Claude를 활용한 분석 작업용 작업공간이다.
+Claude 데스크톱 앱(Code 탭)으로 분석 작업을 하기 위한 작업공간이다. 처음이라면 0장의 세팅 프롬프트부터 쓴다.
 이 문서는 작업공간의 사용법과 규약을 정의하며, **이 공간에서 작업하는 Claude는 작업 전에 반드시 숙지하고 따라야 한다.**
 
 > 사용자는 같은 폴더의 `README.html`을 더블클릭하면 이 문서를 크롬에서 목차와 함께 읽을 수 있다. 크롬으로 열리지 않으면 2-4절을 본다.
 
 ---
 
-## 0. Claude 세팅
+## 0. 처음 세팅하기
 
-이 작업공간을 처음 쓰는 사람은 아래 순서대로 Claude Code를 준비한다.
+이 작업공간은 **Claude 데스크톱 앱의 Code 탭**에서 쓴다. 터미널 명령을 직접 입력할 필요 없이, 아래 프롬프트를 Claude에게 붙여 넣으면 Claude가 세팅한다.
 
-### 0-1. Claude Code 설치
+### 0-1. Claude 데스크톱 앱 준비
 
-**맥** (터미널에서):
+1. 앱을 내려받아 설치한다: [맥용](https://claude.ai/claude-code/desktop-download?platform=mac) / [윈도우용](https://claude.ai/claude-code/desktop-download?platform=win)
+2. 앱을 열고 로그인한 뒤 **Code** 탭을 누른다. Code 탭은 유료 요금제(Pro, Max, Team 등)에서 쓸 수 있다.
+3. 새 세션을 만든다(맥 `Cmd` + `N`, 윈도우 `Ctrl` + `N`). 실행 위치는 **Local**(내 컴퓨터)로 둔다. 폴더를 고르라고 나오면 문서 폴더처럼 아무 폴더나 고른다. 실제 작업공간 위치는 다음 단계에서 Claude가 묻는다.
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
+### 0-2. 세팅 프롬프트 붙여 넣기
+
+아래 내용을 통째로 복사해 채팅창에 붙여 넣고 보낸다.
+
+```text
+아래 저장소로 내 컴퓨터에 Claude 작업공간을 세팅해 줘.
+저장소: https://github.com/ashWayDev/claude_workspace_template
+
+나는 개발자가 아니니까 쉬운 말로 안내하고, 아래 순서대로 진행해 줘.
+
+1. 작업공간을 어느 폴더 아래에 만들지 먼저 나에게 물어봐. 내가 답하기 전에는 아무것도 내려받지 마.
+2. 내가 고른 폴더 아래에 "claude_workspace"라는 이름으로 저장소의 main 브랜치를 클론해 줘.
+   - 같은 이름의 폴더가 이미 있으면 덮어쓰거나 지우지 말고, 어떻게 할지 나에게 물어봐.
+   - git이 없으면 git을 설치할지, 저장소를 ZIP으로 받아 압축을 풀지 나에게 물어보고 진행해 줘.
+3. 이 채팅의 이름을 "claude_workspace"로 바꿔 줘.
+4. 이 세션의 작업 폴더를 방금 만든 claude_workspace 폴더로 옮겨 줘.
+5. 그 폴더의 README.md를 읽고, CLAUDE.md, .claude/settings.json, draft 폴더가 제대로 있는지 확인해 줘.
+6. 끝나면 작업공간 위치와 첫 작업을 시작하는 방법을 짧게 알려 줘.
+
+채팅 이름이나 작업 폴더를 직접 바꿀 수 없으면, 내가 앱에서 어떻게 하면 되는지 알려 줘.
+.env 파일은 만들거나 읽지 마. API 키가 필요해지면 README의 안내대로 내가 직접 적을게.
 ```
 
-**윈도우** (PowerShell에서, 관리자 권한은 필요 없다):
+진행 중에 폴더 접근이나 명령 실행을 허용할지 묻는 창이 뜨면 내용을 확인하고 허용한다.
 
-```powershell
-irm https://claude.ai/install.ps1 | iex
-```
+> **Claude에게**: 위 프롬프트는 아직 작업공간이 없는 사람이 붙여 넣는 것이다. 이 README를 작업공간 안에서 읽고 있다면 세팅은 이미 끝난 상태이므로, 사용자가 요청하지 않는 한 위 순서를 실행하지 않는다.
 
-설치가 끝나면 새 터미널을 열고 아래 명령으로 설치를 확인한다.
+#### 세팅한 뒤 작업 시작하기
 
-```bash
-claude --version
-```
-
-### 0-2. Switchboard 설치 (선택)
-
-[Switchboard](https://github.com/doctly/switchboard)는 Claude Code 세션을 한 창에서 찾아보고 이어서 할 수 있게 해 주는 데스크톱 앱이다.
-작업공간 루트에서 아래 명령으로 설치한다. 자세한 내용은 `settings/switchboard/README.md`를 본다.
-
-**맥**:
-
-```bash
-bash settings/switchboard/install-mac.sh
-```
-
-**윈도우** (PowerShell):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File settings\switchboard\install-windows.ps1
-```
+- 세팅이 끝나면 **새 세션을 만들고 `claude_workspace` 폴더를 골라** 작업을 시작한다. 새 세션이라야 답변 말투와 플러그인 설정까지 처음부터 적용된다.
+- 앞으로도 세션을 만들 때마다 폴더가 `claude_workspace`인지 확인한다. 다른 폴더에서 열면 이 작업공간의 규칙이 적용되지 않는다.
+- **Worktree**는 끈 상태로 둔다. 켜면 별도 복사본에서 작업하므로 결과물이 `draft/`에 바로 보이지 않는다.
+- 첫 요청 예: "고객 이탈 분석 작업을 새로 시작하자. 작업 폴더부터 만들어 줘."
 
 ### 0-3. 숨김 파일 보이게 하기
 
@@ -76,13 +79,12 @@ powershell -ExecutionPolicy Bypass -File settings\switchboard\install-windows.ps
 
 ### 0-4. 작업공간 폴더에서 터미널 열기
 
-설치 명령이나 `.env` 만들기는 터미널을 **작업공간 폴더(이 README가 있는 폴더)에서** 열고 실행한다.
+평소에는 터미널을 쓸 일이 없다. `.env` 만들기(6-1절)처럼 사용자가 직접 명령을 실행해야 할 때만 쓴다.
 
-- **맥**: 터미널 앱을 열고 `cd `(뒤에 한 칸 띄움)를 입력한 다음, Finder에서 작업공간 폴더를 터미널 창으로 끌어다 놓고 `Enter`를 누른다.
+- **데스크톱 앱 안에서**: `claude_workspace` 폴더로 연 세션에서 터미널 창을 연다. 어디 있는지 모르겠으면 Claude에게 "터미널 창 열어 줘"라고 한다.
+- **맥 터미널 앱**: 터미널 앱을 열고 `cd `(뒤에 한 칸 띄움)를 입력한 다음, Finder에서 작업공간 폴더를 터미널 창으로 끌어다 놓고 `Enter`를 누른다.
 - **윈도우 11**: 탐색기에서 작업공간 폴더를 열고 빈 곳을 오른쪽 클릭 → **터미널에서 열기**.
 - **윈도우 10**: 탐색기 주소창에 `powershell`을 입력하고 `Enter`를 누른다.
-
-Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야 이 작업공간의 설정이 적용된다.
 
 ---
 
@@ -100,8 +102,7 @@ Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야
 ├── archive/          # 종료된 작업 보관
 ├── draft/            # 진행 중인 작업
 ├── template/         # 반복적으로 지켜야 하는 문서 양식
-├── packages/         # 작업 간 재사용하는 자동화 스크립트/패키지
-└── settings/         # 작업 환경 세팅용 설치 스크립트 (0장)
+└── packages/         # 작업 간 재사용하는 자동화 스크립트/패키지
 ```
 
 | 경로 | 용도 |
@@ -114,7 +115,6 @@ Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야
 | `draft/` | 현재 진행 중인 작업 |
 | `template/` | 보고서·문서 등 반복적으로 지켜야 하는 양식 |
 | `packages/` | 여러 작업에서 반복되는 작업 방법을 자동화한 스크립트/패키지 |
-| `settings/` | 작업공간을 쓰기 전에 설치할 도구의 설치 스크립트. 도구마다 폴더를 따로 두고 `README.md`를 함께 둔다 |
 
 ### 1-1. `.claude/` 구성
 
@@ -131,7 +131,7 @@ Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야
 | Skill | `.claude/skills/<이름>/SKILL.md` | 보조 스크립트·참고 파일은 같은 폴더에 둔다 |
 | Subagent | `.claude/agents/<이름>.md` | |
 | Slash command | `.claude/commands/<이름>.md` | `/<이름>`으로 호출 |
-| Plugin | `.claude/settings.json`의 `enabledPlugins`, `extraKnownMarketplaces` | `/plugin install <이름>@<marketplace> --scope project`로 설치하면 자동 기록 |
+| Plugin | `.claude/settings.json`의 `enabledPlugins`, `extraKnownMarketplaces` | Claude에게 추가를 요청하면 이 두 항목에 적는다. 앱에서 직접 설치할 때는 입력창 옆 **+** → **Plugins**에서 하고, 범위는 프로젝트(project)로 고른다 |
 | MCP | `.mcp.json` | |
 | 개인 설정 | `.claude/settings.local.json` | git에 올리지 않음 |
 
@@ -139,7 +139,7 @@ Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야
 
 | 플러그인 | 출처 | 용도 | 사용법 |
 |---|---|---|---|
-| `fluent-korean` | [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean) | 의미가 명확한 한국어로 답하게 하는 output-style (현재 기본값 아님) | `/config` → Output style에서 직접 선택 |
+| `fluent-korean` | [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean) | 의미가 명확한 한국어로 답하게 하는 output-style (현재 기본값 아님) | Claude에게 "답변 말투를 fluent-korean으로 바꿔 줘"라고 요청 (1-3절) |
 | `plain-korean-reply` | [wilgon456/claude_xuck](https://github.com/wilgon456/claude_xuck) | 한국어 답변을 짧고 평범하게 쓰게 하는 output-style `한국어 평문` + 한국어 글을 다듬는 `korean-polish` skill | `.claude/settings.json`의 `outputStyle`로 기본 적용된다. 글 다듬기를 요청하면 skill이 쓰인다 |
 
 > output-style은 한 번에 하나만 적용된다. 이 작업공간의 기본 output-style은 `plain-korean-reply`의 `한국어 평문`이다.
@@ -151,7 +151,8 @@ Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야
 - 플러그인이 스스로 스타일을 적용하더라도, 어떤 스타일을 쓰는지 설정 파일에서 바로 보이도록 이 항목을 지우지 않는다.
 - Claude는 사용자가 지시하지 않는 한 이 항목을 지우거나 값을 바꾸지 않는다.
 - 사용자가 output-style을 바꾸라고 하면, 이 항목의 값을 새 스타일로 고치고 이 절의 "현재 값"도 함께 고친다.
-- `/config`로 스타일을 바꾸면 값이 `.claude/settings.local.json`에 저장된다. 이 경우에도 같은 값을 `.claude/settings.json`에 옮겨 적는다.
+- `.claude/settings.local.json`에 다른 `outputStyle` 값이 있으면 그 값이 우선한다. 이 경우 같은 값을 `.claude/settings.json`에 옮겨 적는다.
+- 바꾼 스타일은 새 세션부터 적용된다고 사용자에게 알린다.
 
 ### 1-4. 설정 파일 안내
 
@@ -164,13 +165,12 @@ Claude Code도 이 터미널에서 `claude`를 입력해 시작한다. 그래야
 | `README.md` | 작업공간 사용법과 규약 전체 (이 문서). Claude도 이 문서를 따른다 | 규칙을 바꾸고 싶을 때 Claude에게 요청 |
 | `README.html` | `README.md`를 크롬에서 읽기 좋게 바꾼 파일. `packages/readme-html`로 자동 생성한다 | 더블클릭해서 읽는다. 직접 고치지 않는다 |
 | `.claude/settings.json` | 이 작업공간의 Claude 설정. 아래 표 참고 | 없음. 바꿀 때는 Claude에게 요청 |
-| `.claude/settings.local.json` | 내 컴퓨터에서만 쓰는 개인 설정. `/config`로 바꾼 값이 여기 저장된다. 처음엔 없을 수 있다 | 없음 |
+| `.claude/settings.local.json` | 내 컴퓨터에서만 쓰는 개인 설정. 처음엔 없을 수 있다 | 없음 |
 | `.claude/skills/` | 이 작업공간 전용 skill. 지금은 `env-keys`(API 키 사용 절차)가 있다 | 없음 |
 | `.claude/agents/`, `.claude/commands/` | 전용 subagent, 슬래시 명령을 두는 곳. 지금은 비어 있다 | 없음 |
 | `.mcp.json` | Claude에 붙일 외부 도구(MCP 서버) 목록. 지금은 비어 있다 | 없음. 추가할 때는 Claude에게 요청 |
 | `.env.example` | 작업에 쓰는 API 키 **목록**. 이름·용도·발급처·사용처만 있고 값은 없다 | 새 키가 필요하면 Claude에게 추가 요청 |
 | `.env` | API 키의 **실제 값**. Claude는 읽지 못한다 | 직접 만들고 값을 적는다 (6-1절) |
-| `settings/` | 처음 세팅할 때 쓰는 설치 스크립트 (0장) | 0장대로 한 번 실행 |
 | `packages/` | 반복 작업용 스크립트. 폴더마다 `README.md`가 있다 | 없음. Claude가 쓴다 |
 
 **`.claude/settings.json` 항목**
@@ -224,7 +224,7 @@ draft/yyyymmdd 작업명/
     - 첫 줄은 `<!DOCTYPE html>`, `<head>`에 `<meta charset="utf-8">`을 넣는다. 이게 없으면 윈도우에서 한글이 깨질 수 있다.
     - CSS는 파일 안에 넣는다. 그림은 파일 안에 넣거나(SVG, base64) `01_datas/` 등의 파일을 상대 경로로 연결한다.
     - 인터넷 연결이나 로그인 없이도 내용이 보여야 한다.
-- 보고서를 쓰고 나면 사용자에게 파일 위치를 알리고, 바로 열어 줄지 묻는다. 여는 방법은 2-4절을 따른다.
+- 보고서를 쓰고 나면 답변에 **누를 수 있는 파일 링크**를 넣고, 크롬으로도 열어 줄지 묻는다. 여는 방법은 2-4절을 따른다.
 - 파일 이름 앞에 작성 순서를 나타내는 **3자리 숫자 prefix**를 붙인다.
   - 반드시 `001_`부터 시작하고, 작업 폴더 안에서 1씩 늘린다.
   - 새 보고서를 쓰기 전에 `02_report/`의 가장 큰 번호를 확인하고 그다음 번호를 쓴다.
@@ -232,7 +232,11 @@ draft/yyyymmdd 작업명/
   - 예: `001_데이터 현황 파악.html`, `002_이탈 요인 분석.html`
 - `template/`에 보고서 양식이 있으면 그 양식을 따른다.
 
-### 2-4. 보고서 열어 보기 — 크롬으로 열기
+### 2-4. 보고서 열어 보기
+
+**데스크톱 앱에서 바로 보기**: Claude의 답변에 있는 보고서 링크를 누르면 앱 안의 브라우저 창에서 열린다. 링크가 안 보이면 "보고서 보여 줘"라고 한다.
+
+**크롬으로 보기**: 크게 보거나 인쇄하거나 다른 사람에게 보낼 때는 아래 방법으로 크롬에서 연다.
 
 보고서(`.html`)는 파일을 더블클릭하면 기본 브라우저로 열린다. 크롬이 아닌 다른 앱(사파리, 엣지, 메모장 등)으로 열려 불편하면, 처음 한 번 아래처럼 **HTML 파일은 항상 크롬으로 열리게** 지정한다.
 
@@ -256,7 +260,7 @@ draft/yyyymmdd 작업명/
 
 **Claude에게 열어 달라고 하기**
 
-"보고서 열어 줘"라고 하면 Claude가 아래 명령으로 크롬에서 연다.
+"보고서 크롬으로 열어 줘"라고 하면 Claude가 아래 명령으로 크롬에서 연다.
 
 - 맥: `open -a "Google Chrome" "<보고서 경로>"`
 - 윈도우: `start chrome "<보고서 경로>"` (PowerShell은 `Start-Process chrome "<보고서 경로>"`)
@@ -357,7 +361,7 @@ draft/20261201 고객 이탈 분석/
 
 ## 7. 사용자 질문에 답하는 규칙 (Claude용)
 
-이 작업공간의 사용자는 개발자가 아니다. git, VS Code 같은 개발 도구를 쓰지 않는다고 가정한다.
+이 작업공간의 사용자는 개발자가 아니며, Claude 데스크톱 앱의 Code 탭을 쓴다. git, VS Code 같은 개발 도구를 쓰지 않는다고 가정한다.
 사용자가 작업공간 사용법, 폴더, 설정, 설치, API 키에 대해 물으면 Claude는 아래 순서로 답한다.
 
 1. 이 README에서 해당하는 절을 찾아 그 내용을 근거로 답한다.
@@ -373,13 +377,12 @@ draft/20261201 고객 이탈 분석/
 
 | 질문 주제 | 볼 곳 |
 |---|---|
-| 처음 설치, Claude Code 실행 | 0장 |
+| 처음 설치, 세팅 프롬프트, 새 세션 시작 | 0장 |
 | 숨김 파일, 터미널 여는 법 | 0-3절, 0-4절 |
-| Switchboard | `settings/switchboard/README.md` |
 | 폴더 구조, 설정 파일의 뜻 | 1장, 1-4절 |
 | 답변 말투(output-style), 플러그인 | 1-2절, 1-3절, `.claude/settings.json` |
 | 새 작업 시작, 보고서 | 2장 |
-| 보고서가 안 열림, 크롬으로 열기, 한글 깨짐 | 2-3절, 2-4절 |
+| 보고서 보기, 크롬으로 열기, 한글 깨짐 | 2-3절, 2-4절 |
 | 작업 끝난 뒤 정리 | 3장 |
 | 문서 양식 | 4장, `template/` |
 | 재사용 스크립트 | 5장, `packages/<이름>/README.md` |
@@ -396,7 +399,7 @@ draft/20261201 고객 이탈 분석/
 
 1. 작업 전에 이 README와 해당 작업 폴더의 `00_context/`를 먼저 확인한다.
 2. 작업은 `draft/yyyymmdd 작업명/` 안에서만 진행한다.
-3. 지시마다 `02_report/`에 `NNN_`(001부터 시작) prefix를 붙인 보고서를 **반드시 `.html` 파일 하나로** 작성한다. 다른 형식으로 대신하지 않는다. 다 쓰면 위치를 알리고 크롬으로 열어 줄지 묻는다 (2-3절, 2-4절).
+3. 지시마다 `02_report/`에 `NNN_`(001부터 시작) prefix를 붙인 보고서를 **반드시 `.html` 파일 하나로** 작성한다. 다른 형식으로 대신하지 않는다. 다 쓰면 누를 수 있는 파일 링크를 주고 크롬으로 열어 줄지 묻는다 (2-3절, 2-4절).
 4. 중간 자료는 `01_datas/`, 최종 산출물은 `99_final/`에 둔다.
 5. `template/`에 해당 양식이 있으면 따른다.
 6. 반복 작업은 `packages/`에 있는 패키지를 먼저 찾아보고, 없으면 만들지 검토한다.
