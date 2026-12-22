@@ -31,6 +31,53 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
+`2.1.346 (Claude Code)`처럼 버전이 나오면 성공이다.
+
+#### `claude --version`이 안 될 때
+
+설치는 됐는데 터미널이 `claude`의 위치를 모르는 경우가 가장 흔하다. 아래 순서대로 해 본다.
+
+**1) 터미널을 새로 열기**
+
+설치할 때 쓴 창을 완전히 닫고(맥은 `Cmd` + `Q`) 새로 연 다음 `claude --version`을 다시 입력한다.
+
+**2) 그래도 안 되면 위치 등록하기**
+
+맥 (터미널):
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+claude --version
+```
+
+윈도우 (PowerShell):
+
+```powershell
+$p = "$env:USERPROFILE\.local\bin"
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User") + ";$p", "User")
+$env:Path += ";$p"
+claude --version
+```
+
+**3) 아직도 안 되면 설치됐는지 확인하기**
+
+맥 (터미널):
+
+```bash
+ls -l ~/.local/bin/claude
+```
+
+윈도우 (PowerShell):
+
+```powershell
+Test-Path "$env:USERPROFILE\.local\bin\claude.exe"
+```
+
+- 맥에서 `No such file`, 윈도우에서 `False`가 나오면 설치가 실패한 것이다. 위의 설치 명령을 다시 실행하고, 그때 나오는 메시지를 확인한다.
+- 윈도우에서 `irm`을 찾을 수 없다고 나오면 PowerShell이 아니라 명령 프롬프트(cmd)를 연 것이다. 시작 메뉴에서 **PowerShell**을 찾아 열고 다시 설치한다.
+- 그래도 안 되면 맥인지 윈도우인지와 화면에 나온 오류 문구를 그대로 적어 작업공간을 공유해 준 사람에게 물어본다.
+
 ### 0-2. Switchboard 설치 (선택)
 
 [Switchboard](https://github.com/doctly/switchboard)는 Claude Code 세션을 한 창에서 찾아보고 이어서 할 수 있게 해 주는 데스크톱 앱이다.
@@ -374,6 +421,7 @@ draft/20261201 고객 이탈 분석/
 | 질문 주제 | 볼 곳 |
 |---|---|
 | 처음 설치, Claude Code 실행 | 0장 |
+| 설치했는데 `claude`가 안 열림, `claude --version` 오류 | 0-1절 |
 | 숨김 파일, 터미널 여는 법 | 0-3절, 0-4절 |
 | Switchboard | `settings/switchboard/README.md` |
 | 폴더 구조, 설정 파일의 뜻 | 1장, 1-4절 |
